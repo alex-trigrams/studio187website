@@ -31,6 +31,8 @@ export const artists: Artist[] = [
   { name: 'Gypsy', first: 'Gypsy', short: 'GYP', tag: 'Black work & Cybersigilism', handle: '@gypsy.doll.tattoo', email: 'gypsydoll@mail.com', img: '/images/gypsy.jpg', slug: 'gypsy', work: 4, booking: 'https://www.gypsydoll.com/connect', altImgs: ['/images/artists/gypsy-2.jpg', '/images/artists/gypsy-3.jpg', '/images/artists/gypsy-4.jpg', '/images/artists/gypsy-5.jpg'] },
   { name: 'Jaimee', first: 'Jaimee', short: 'JAI', tag: 'Floral fine line', handle: '@jaimeejay.tattoo', email: 'Jaimeejay.tattoo@gmail.com', img: '/images/jaimee.jpg', slug: 'jaimee', work: 4 },
   { name: 'Trinity', first: 'Trinity', short: 'TRI', tag: 'Fine line, custom & blackwork', handle: '@trinity.dollas.tattoo', email: '', img: '/images/trinity.jpg', slug: 'trinity', work: 4 },
+  // TODO: Cameron — add photo (`img`), style `tag`, Instagram `handle` and `email` once supplied.
+  { name: 'Cameron Owens', first: 'Cameron', short: 'CAM', tag: '', handle: '', email: '', img: '', slug: 'cameron', work: 4 },
 ]
 
 export interface Review {
@@ -103,12 +105,14 @@ export const depositItems = [
   "We don't tattoo over sunburnt, broken or unwell skin.",
 ]
 
-export const budgets = ['Under $200', '$200 – $500', '$500 – $1,000', '$1,000+', 'Not sure yet']
+export const budgets = ['$165 – $220', '$220 – $400', '$500 – $800', '$800 – $1,500', 'Unsure']
+
+export const enquiryTypes = ['Consultation', 'Book a tattoo', 'Just a quote']
 
 export const confirmPoints = [
   { n: '01', h: 'What happens next', b: 'Your artist reviews the idea and replies with availability, a rough quote and any questions — usually within a couple of days.' },
   { n: '02', h: 'Deposit policy', b: 'A deposit secures your appointment and comes off the final price. It is non-refundable but transferable with 48 hours notice.' },
-  { n: '03', h: 'Aftercare basics', b: 'Keep it clean and moisturised, no swimming, saunas or direct sun while it heals. Full instructions are in your email.' },
+  { n: '03', h: 'Aftercare basics', b: 'Keep it clean and moisturised, no swimming, saunas or direct sun while it heals. We’ll text you the full instructions.' },
   { n: '04', h: 'What to bring', b: 'Photo ID (18+), any reference images, and eat beforehand. Wear something that gives easy access to the placement.' },
   { n: '05', h: 'Find the studio', b: '187 Guildford Road, Maylands WA 6051. Street parking on Guildford Rd and side streets, 2 min from Maylands station.' },
 ]

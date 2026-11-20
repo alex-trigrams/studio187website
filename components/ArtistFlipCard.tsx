@@ -23,7 +23,7 @@ export default function ArtistFlipCard({ artist, index }: { artist: Artist; inde
   const [flipped, setFlipped] = useState(false)
 
   // Slowly cycle through photos of the artist when more than one is provided.
-  const photos = [artist.img, ...(artist.altImgs ?? [])]
+  const photos = [artist.img, ...(artist.altImgs ?? [])].filter(Boolean)
   const [photoIdx, setPhotoIdx] = useState(0)
   useEffect(() => {
     if (photos.length < 2) return
@@ -36,6 +36,9 @@ export default function ArtistFlipCard({ artist, index }: { artist: Artist; inde
       <div className={`${s.card} ${flipped ? s.flipped : ''}`}>
         {/* Front */}
         <Link href={`/artists/${artist.slug}`} className={s.front} style={{ textDecoration: 'none' }}>
+          {photos.length === 0 && (
+            <span style={{ position: 'absolute', inset: 0, backgroundColor: '#141413', backgroundImage: 'repeating-linear-gradient(135deg,rgba(236,232,225,0.045) 0 1px,transparent 1px 18px)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-space-mono), monospace', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#56524B' }}>Photo coming soon</span>
+          )}
           {photos.map((src, i) => (
             <Image key={src} src={src} alt={i === 0 ? artist.name : ''} fill className={`${s.img} ${i === photoIdx ? s.imgActive : ''}`} sizes="(max-width:768px) 50vw, 25vw" priority={i === 0 && index < 4} />
           ))}
@@ -82,13 +85,13 @@ export default function ArtistFlipCard({ artist, index }: { artist: Artist; inde
             </Link>
           </div>
           <div>
-            <a href={igUrl} target="_blank" rel="noopener" className={s.igLink} style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: '#ECE8E1', padding: '10px 0', borderTop: '1px solid rgba(236,232,225,0.14)' }}>
+            {artist.handle && <a href={igUrl} target="_blank" rel="noopener" className={s.igLink} style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: '#ECE8E1', padding: '10px 0', borderTop: '1px solid rgba(236,232,225,0.14)' }}>
               <InstagramIcon />
               <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
                 <span style={{ fontFamily: 'var(--font-archivo), sans-serif', fontWeight: 700, fontSize: 13 }}>{artist.handle}</span>
                 <span style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9d988e' }}>View on Instagram</span>
               </span>
-            </a>
+            </a>}
             {artist.booking && (
               <a href={artist.booking} target="_blank" rel="noopener" className={s.bookBtn} style={{ width: '100%', marginTop: 8, border: '1px solid rgba(236,232,225,0.4)', color: '#ECE8E1', fontFamily: 'var(--font-space-mono), monospace', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '10px 0', display: 'block', textAlign: 'center', textDecoration: 'none', borderRadius: 4 }}>
                 Book with {artist.first} →

@@ -14,7 +14,9 @@ export default function WorkCarousel({ artist }: { artist: Artist }) {
   const tiles = hasWork
     ? work.map(w => ({ img: w.src, alt: w.alt, placeholder: false, label: '' }))
     : [
-        { img: artist.img, alt: artist.name, placeholder: false, label: '' },
+        artist.img
+          ? { img: artist.img, alt: artist.name, placeholder: false, label: '' }
+          : { img: '', alt: '', placeholder: true, label: `${artist.short} — PHOTO COMING SOON` },
         ...Array.from({ length: artist.work - 1 }, (_, i) => ({ img: '', alt: '', placeholder: true, label: `${artist.short} — ADD WORK ${pad(i + 1)}` })),
       ]
 

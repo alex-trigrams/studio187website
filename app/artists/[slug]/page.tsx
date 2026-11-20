@@ -40,13 +40,13 @@ export default async function ArtistDetailPage({ params }: { params: Promise<{ s
         <div className="artist-sidebar load-in">
           <div style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#7d7970', marginBottom: 18 }}>Artist</div>
           <h1 style={{ fontFamily: 'var(--font-anton), sans-serif', fontWeight: 400, textTransform: 'uppercase', fontSize: 'clamp(40px,6.5vw,88px)', lineHeight: 0.9, margin: '0 0 18px', letterSpacing: '-0.005em' }}>{artist.name}</h1>
-          <div style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#B6B2AA', marginBottom: 32 }}>{artist.tag}</div>
+          {artist.tag && <div style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#B6B2AA', marginBottom: 32 }}>{artist.tag}</div>}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start', marginBottom: 36 }}>
-            <a href={igUrl} target="_blank" rel="noopener" className="hover-color-white" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#ECE8E1' }}>
+            {artist.handle && <a href={igUrl} target="_blank" rel="noopener" className="hover-color-white" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#ECE8E1' }}>
               <InstagramIcon />
               <span style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 13, letterSpacing: '0.02em' }}>{artist.handle} · Instagram</span>
-            </a>
+            </a>}
             {artist.email && <span style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 13, color: '#9d988e' }}>{artist.email}</span>}
           </div>
 
