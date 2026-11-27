@@ -12,6 +12,9 @@ export interface Artist {
   booking?: string
   /** Extra photos of the artist; the card slowly crossfades through `img` + these. */
   altImgs?: string[]
+  /** When set, the artist isn't taking bookings: they're left off the contact
+   *  form and this note shows on their card and profile. */
+  booksClosed?: string
 }
 
 // TODO: Review every artist's `tag` (style) below with the studio — several are
@@ -26,7 +29,7 @@ export const artists: Artist[] = [
   { name: 'Tcharna', first: 'Tcharna', short: 'TCH', tag: 'Bold traditional', handle: '@tcharna.tattoos', email: 'tcharna.tattoos@gmail.com', img: '/images/tcharna.jpg', slug: 'tcharna', work: 4 },
   { name: 'Ilara', first: 'Ilara', short: 'ILA', tag: 'Illustrative blackwork', handle: '@ilara.tattoos', email: 'ilara.white@gmail.com', img: '/images/ilara.jpg', slug: 'ilara', work: 4 },
   { name: 'Corbin', first: 'Corbin', short: 'COR', tag: 'Bold traditional & Japanese', handle: '@phelper.tattoos', email: 'phelper.tattoos@gmail.com', img: '/images/corbin.jpg', slug: 'corbin', work: 4 },
-  { name: 'Aino', first: 'Aino', short: 'AIN', tag: 'Japanese & ornamental', handle: '@aino.tattoo', email: 'ainoshimada@gmail.com', img: '/images/aino.jpg', slug: 'aino', work: 4 },
+  { name: 'Aino', first: 'Aino', short: 'AIN', tag: 'Japanese & ornamental', handle: '@aino.tattoo', email: 'ainoshimada@gmail.com', img: '/images/aino.jpg', slug: 'aino', work: 4, booksClosed: 'On maternity leave' },
   { name: 'Julian', first: 'Julian', short: 'JUL', tag: 'Anime', handle: '@jujus.tattoo', email: 'juju.tattoos98@gmail.com', img: '/images/julian.jpg', slug: 'julian', work: 4, altImgs: ['/images/artists/julian-2.jpg'] },
   { name: 'Gypsy', first: 'Gypsy', short: 'GYP', tag: 'Black work & Cybersigilism', handle: '@gypsy.doll.tattoo', email: 'gypsydoll@mail.com', img: '/images/gypsy.jpg', slug: 'gypsy', work: 4, booking: 'https://www.gypsydoll.com/connect', altImgs: ['/images/artists/gypsy-2.jpg', '/images/artists/gypsy-3.jpg', '/images/artists/gypsy-4.jpg', '/images/artists/gypsy-5.jpg'] },
   { name: 'Jaimee', first: 'Jaimee', short: 'JAI', tag: 'Floral fine line', handle: '@jaimeejay.tattoo', email: 'Jaimeejay.tattoo@gmail.com', img: '/images/jaimee.jpg', slug: 'jaimee', work: 4 },

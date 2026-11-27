@@ -26,7 +26,7 @@ export default function ContactForm() {
 
   useEffect(() => {
     const a = params.get('artist')
-    if (a) setForm(f => ({ ...f, artist: a }))
+    if (a && artists.some(x => x.name === a && !x.booksClosed)) setForm(f => ({ ...f, artist: a }))
   }, [params])
 
   const field = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -122,7 +122,7 @@ export default function ContactForm() {
           <label style={labelStyle}>Preferred artist</label>
           <select value={form.artist} onChange={field('artist')} style={{ ...inputStyle, WebkitAppearance: 'none', appearance: 'none', cursor: 'pointer' }}>
             <option value="">No preference</option>
-            {artists.map(a => <option key={a.slug} value={a.name}>{a.name}</option>)}
+            {artists.filter(a => !a.booksClosed).map(a => <option key={a.slug} value={a.name}>{a.name}</option>)}
           </select>
         </div>
       </div>

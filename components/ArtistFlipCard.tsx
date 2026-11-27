@@ -42,6 +42,11 @@ export default function ArtistFlipCard({ artist, index }: { artist: Artist; inde
           {photos.map((src, i) => (
             <Image key={src} src={src} alt={i === 0 ? artist.name : ''} fill className={`${s.img} ${i === photoIdx ? s.imgActive : ''}`} sizes="(max-width:768px) 50vw, 25vw" priority={i === 0 && index < 4} />
           ))}
+          {artist.booksClosed && (
+            <span style={{ position: 'absolute', left: 44, right: 12, top: 10, zIndex: 2, background: 'rgba(10,10,10,0.82)', border: '1px solid rgba(236,232,225,0.25)', borderRadius: 6, padding: '8px 10px', fontFamily: 'var(--font-space-mono), monospace', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#ECE8E1', textAlign: 'center', lineHeight: 1.4 }}>
+              Books closed · {artist.booksClosed}
+            </span>
+          )}
           <span style={{ position: 'absolute', top: 13, left: 15, fontFamily: 'var(--font-space-mono), monospace', fontSize: 11, letterSpacing: '0.1em', color: '#ECE8E1', mixBlendMode: 'difference' }}>{pad(index + 1)}</span>
           <span
             role="button"
@@ -92,7 +97,7 @@ export default function ArtistFlipCard({ artist, index }: { artist: Artist; inde
                 <span style={{ fontFamily: 'var(--font-space-mono), monospace', fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9d988e' }}>View on Instagram</span>
               </span>
             </a>}
-            {artist.booking && (
+            {artist.booking && !artist.booksClosed && (
               <a href={artist.booking} target="_blank" rel="noopener" className={s.bookBtn} style={{ width: '100%', marginTop: 8, border: '1px solid rgba(236,232,225,0.4)', color: '#ECE8E1', fontFamily: 'var(--font-space-mono), monospace', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '10px 0', display: 'block', textAlign: 'center', textDecoration: 'none', borderRadius: 4 }}>
                 Book with {artist.first} →
               </a>
